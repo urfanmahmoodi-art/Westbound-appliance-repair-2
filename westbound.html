@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Westbound Appliances Repair</title>
+<meta name="description" content="Professional appliance repair services for refrigerators, washers, dryers, ovens, dishwashers, freezers and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#f5f7fb;color:#222;line-height:1.6}
+
+header{background:linear-gradient(135deg,#003b73,#0059b3);color:white;padding:35px 20px;text-align:center}
+header h1{font-size:48px;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+header p{font-size:19px;opacity:.95}
+
+nav{background:white;padding:18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
+nav a{color:#003b73;text-decoration:none;margin:0 18px;font-weight:700;transition:.3s}
+nav a:hover{color:#ff9800}
+
+.hero{padding:90px 20px;text-align:center;background:linear-gradient(to bottom,#fff,#edf3fa)}
+.hero img{width:100%;max-width:720px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hero h2{font-size:48px;margin-top:35px;color:#003b73}
+.hero p{max-width:850px;margin:20px auto;font-size:20px;color:#555}
+
+.buttons{margin-top:40px}
+.btn{display:inline-block;padding:18px 34px;margin:12px;border-radius:12px;font-size:20px;font-weight:700;text-decoration:none;color:white;transition:.3s;box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-4px)}
+.call-btn{background:#28a745}
+.text-btn{background:#17a2b8}
+.book-btn{background:#ff9800}
+
+.schedule{padding:90px 20px;background:white;text-align:center}
+.schedule h2{font-size:42px;color:#003b73;margin-bottom:40px}
+.schedule form{max-width:650px;margin:auto;display:flex;flex-direction:column;gap:20px}
+.schedule input,.schedule textarea{padding:18px;font-size:18px;border:1px solid #ccc;border-radius:12px;font-family:inherit}
+.schedule textarea{height:140px;resize:none}
+.schedule button{padding:18px;border:none;background:#ff9800;color:white;font-size:20px;font-weight:700;border-radius:12px;cursor:pointer;transition:.3s}
+.schedule button:hover{background:#e68900}
+.schedule button:disabled{opacity:.6;cursor:not-allowed}
+#success-message{display:none;background:#e8f7ec;color:#176b32;padding:22px;border-radius:12px;font-size:18px;font-weight:700;border:1px solid #b7e4c2}
+#error-message{display:none;color:#c62828;font-weight:600}
+
+.stats{background:white;padding:70px 20px}
+.stats-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
+.stat-box{background:#f7f9fc;padding:35px;width:280px;border-radius:16px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.stat-box h3{font-size:36px;color:#003b73;margin-bottom:10px}
+.stat-box p{font-size:18px;color:#555}
+
+.services{padding:90px 20px;background:#eef3f8;text-align:center}
+.services h2,.why h2,.process h2,.reviews h2{font-size:42px;color:#003b73;margin-bottom:50px}
+.service-grid,.why-grid,.steps,.review-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+.card{background:white;width:290px;padding:32px;border-radius:18px;box-shadow:0 5px 18px rgba(0,0,0,.08);transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-size:24px;color:#003b73;margin-bottom:15px}
+.card p{color:#555}
+
+.why{padding:90px 20px;background:white;text-align:center}
+.why-box{width:280px;background:#f5f8fc;padding:30px;border-radius:18px}
+.why-box h3{color:#003b73;margin-bottom:15px}
+
+.process{padding:90px 20px;background:#eef3f8;text-align:center}
+.step{background:white;width:300px;padding:35px;border-radius:18px;box-shadow:0 5px 18px rgba(0,0,0,.08)}
+.step h3{color:#003b73;margin-bottom:15px}
+
+.reviews{padding:90px 20px;background:white;text-align:center}
+.review{background:#f7f9fc;width:320px;padding:28px;border-radius:18px;text-align:left}
+.review h4{margin-top:15px;color:#003b73}
+
+.contact{padding:90px 20px;text-align:center;background:#003b73;color:white}
+.contact h2{font-size:42px;margin-bottom:25px}
+.contact p{font-size:22px;margin:12px 0}
+.contact a{color:#ffd54f;text-decoration:none;font-weight:700}
+
+footer{background:#00264d;color:white;padding:30px;text-align:center}
+footer p{margin:8px 0}
+
+/* REVIEW FORM */
+.leave-review{padding:80px 20px;background:#eef3f8;text-align:center}
+.review-form-container{max-width:650px;margin:auto;background:white;padding:35px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.review-form-container h2{font-size:36px;color:#003b73;margin-bottom:12px}
+.review-form-container>p{margin-bottom:25px;color:#555}
+#review-form{display:flex;flex-direction:column;gap:16px;text-align:left}
+#review-form label{font-weight:700;color:#003b73}
+#review-form input,#review-form select,#review-form textarea{width:100%;padding:16px;border:1px solid #ccc;border-radius:10px;font-size:16px;font-family:inherit}
+#review-form textarea{height:150px;resize:vertical}
+#review-form button{padding:17px;border:0;background:#ff9800;color:white;font-size:18px;font-weight:700;border-radius:10px;cursor:pointer}
+#review-form button:hover{background:#e68900}
+#review-form button:disabled{opacity:.6;cursor:not-allowed}
+#review-success{display:none;margin-top:20px;background:#e8f7ec;color:#176b32;padding:18px;border-radius:10px}
+#review-error{display:none;margin-top:15px;color:#c62828}
+#reviews-loading{margin-top:25px;color:#555}
+#reviews-error-loading{display:none;margin-top:15px;color:#c62828}
+
+@media(max-width:768px){
+header h1{font-size:34px}
+.hero h2{font-size:34px}
+.services h2,.why h2,.process h2,.reviews h2,.contact h2,.schedule h2{font-size:32px}
+nav a{display:block;margin:10px 0}
+.btn{display:block;width:90%;margin:15px auto}
+.review-form-container{padding:25px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Westbound Appliances Repair</h1>
+<p>Professional Appliance & Home Repair Services</p>
+</header>
+
+<nav>
+<a href="#services">Services</a>
+<a href="#why">Why Us</a>
+<a href="#reviews">Reviews</a>
+<a href="#schedule">Schedule</a>
+<a href="#contact">Contact</a>
+<a href="#leave-review">Leave Review</a>
+<a href="tel:2792504939">Call Now</a>
+</nav>
+
+<section class="hero">
+<img src="https://primary.jwwb.nl/public/z/r/w/temp-zydovnxefzlfjipbysie/img_2915-high-u010gd.jpg?enable-io=true&crop=0.8333%3A1&width=532" alt="Appliance Repair">
+<h2>Expert Appliance Repair Services</h2>
+<p>Reliable repair services for refrigerators, washers, dryers, ovens, dishwashers, freezers, microwaves, and more. Fast scheduling and trusted local service.</p>
+<div class="buttons">
+<a href="#schedule" class="btn book-btn">📅 Schedule Service</a>
+<a href="tel:2792504939" class="btn call-btn">📞 Call 279-250-4939</a>
+<a href="sms:2792504939" class="btn text-btn">💬 Text Us</a>
+</div>
+</section>
+
+<section class="schedule" id="schedule">
+<h2>Schedule Appointment</h2>
+<form id="appointment-form">
+<input type="hidden" name="_subject" value="New Appliance Repair Appointment - West Bound Appliances Repair">
+<input type="hidden" name="_template" value="table">
+<input type="email" name="email" placeholder="Your Email Address" required>
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="tel" name="phone" placeholder="Phone Number" required>
+<input type="text" name="appliance" placeholder="Appliance Type" required>
+<textarea name="problem" placeholder="Describe the appliance problem" required></textarea>
+<button type="submit" id="submit-btn">Schedule Now</button>
+<p id="success-message" role="status" aria-live="polite">Thank you for submitting your request. We have received it and our team will contact you as soon as possible. We appreciate your patience!</p>
+<p id="error-message" role="alert"></p>
+</form>
+</section>
+
+<script>
+document.getElementById("appointment-form").addEventListener("submit",async function(e){
+e.preventDefault();
+const form=this;
+const button=document.getElementById("submit-btn");
+const success=document.getElementById("success-message");
+const error=document.getElementById("error-message");
+button.disabled=true;
+button.textContent="Submitting...";
+success.style.display="none";
+error.style.display="none";
+
+try{
+const response=await fetch("https://formsubmit.co/ajax/westbound.appliance@gmail.com",{
+method:"POST",
+headers:{"Accept":"application/json"},
+body:new FormData(form)
+});
+const result=await response.json();
+if(!response.ok||String(result.success).toLowerCase()!=="true")throw new Error("Submission failed");
+form.reset();
+success.style.display="block";
+success.scrollIntoView({behavior:"smooth",block:"center"});
+}catch(err){
+error.textContent="Sorry, your appointment could not be submitted. Please try again or call us at 279-250-4939.";
+error.style.display="block";
+}finally{
+button.disabled=false;
+button.textContent="Schedule Now";
+}
+});
+</script>
+
+<section class="stats">
+<div class="stats-grid">
+<div class="stat-box"><h3>Available</h3><p>Fast Appliance Repair Service</p></div>
+<div class="stat-box"><h3>Open</h3><p>Scheduling Available Today</p></div>
+<div class="stat-box"><h3>Same Day</h3><p>Service Available</p></div>
+</div>
+</section>
+
+<section class="services" id="services">
+<h2>Our Services</h2>
+<div class="service-grid">
+<div class="card"><h3>Refrigerator Repair</h3><p>Cooling problems, leaks, compressors, ice makers and more.</p></div>
+<div class="card"><h3>Washer & Dryer Repair</h3><p>Fast repair for washing machines, dryers and laundry appliances.</p></div>
+<div class="card"><h3>Oven & Stove Repair</h3><p>Heating issues, burners, electrical problems and igniters.</p></div>
+<div class="card"><h3>Dishwasher Repair</h3><p>Water drainage problems, cleaning issues and maintenance.</p></div>
+<div class="card"><h3>Freezer Repair</h3><p>Professional diagnostics and freezer cooling repair services.</p></div>
+<div class="card"><h3>Microwave Repair</h3><p>Door switches, heating problems and electrical repair solutions.</p></div>
+</div>
+</section>
+
+<section class="why" id="why">
+<h2>Why Choose Us</h2>
+<div class="why-grid">
+<div class="why-box"><h3>Experienced Technicians</h3><p>Professional appliance repair with attention to quality work.</p></div>
+<div class="why-box"><h3>Affordable Pricing</h3><p>Fair prices with honest diagnostics and reliable service.</p></div>
+<div class="why-box"><h3>Fast Scheduling</h3><p>Quick appointments and same-day service in many areas.</p></div>
+<div class="why-box"><h3>Trusted Service</h3><p>Friendly support and dependable repair solutions for your home.</p></div>
+</div>
+</section>
+
+<section class="process">
+<h2>Our Process</h2>
+<div class="steps">
+<div class="step"><h3>1. Contact Us</h3><p>Call or submit an appointment request.</p></div>
+<div class="step"><h3>2. Schedule</h3><p>We contact you to arrange a convenient appointment.</p></div>
+<div class="step"><h3>3. Repair</h3><p>Our technician works to get your appliance running again.</p></div>
+</div>
+</section>
+
+<section class="reviews" id="reviews">
+<h2>Customer Reviews</h2>
+<div class="review-grid">
+<div class="review"><p>“Fast service and very professional. My refrigerator was fixed the same day.”</p><h4>— Michael R.</h4></div>
+<div class="review"><p>“Great communication and affordable pricing.”</p><h4>— Sarah L.</h4></div>
+<div class="review"><p>“Technician arrived on time and fixed our dryer quickly.”</p><h4>— David K.</h4></div>
+</div>
+<p id="reviews-loading">Loading customer reviews...</p>
+<p id="reviews-error-loading">Customer reviews could not be loaded right now.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact Us Today</h2>
+<p>Call or text us to schedule your appliance repair service.</p>
+<p><a href="tel:2792504939">279-250-4939</a></p>
+<p><a href="sms:2792504939">Send a Text Message</a></p>
+</section>
+
+<!-- CUSTOMER REVIEW FORM ON THE SAME PAGE -->
+<section class="leave-review" id="leave-review">
+<div class="review-form-container">
+<h2>Leave a Customer Review</h2>
+<p>We appreciate your feedback!</p>
+
+<form id="review-form">
+<label for="review-name">Your Name</label>
+<input id="review-name" type="text" maxlength="60" placeholder="Enter your name" required>
+
+<label for="review-rating">Your Rating</label>
+<select id="review-rating" required>
+<option value="">Choose your rating</option>
+<option value="5">★★★★★ - Excellent</option>
+<option value="4">★★★★ - Very Good</option>
+<option value="3">★★★ - Good</option>
+<option value="2">★★ - Fair</option>
+<option value="1">★ - Poor</option>
+</select>
+
+<label for="review-text">Your Review</label>
+<textarea id="review-text" maxlength="1000" placeholder="Write about your experience..." required></textarea>
+
+<button id="review-submit" type="submit">Submit Review</button>
+</form>
+
+<p id="review-success" role="status">Thank you! Your review has been submitted successfully.</p>
+<p id="review-error" role="alert"></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Westbound Appliances Repair</p>
+<p>Fast • Reliable • Affordable</p>
+</footer>
+
+<!-- SUPABASE: SUBMIT AND LOAD CUSTOMER REVIEWS -->
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase=createClient(
+'https://hqoiiodonbwausvywdpv.supabase.co',
+'sb_publishable_60kukxoFKeGRBGQBbCupyw_zYkoI-Au'
+);
+
+const reviewGrid=document.querySelector('.review-grid');
+const loading=document.getElementById('reviews-loading');
+const loadError=document.getElementById('reviews-error-loading');
+
+function addReviewToPage(review){
+const card=document.createElement('div');
+card.className='review';
+card.dataset.supabaseReview='true';
+
+const stars=document.createElement('p');
+stars.textContent='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);
+stars.style.color='#f4a000';
+stars.style.fontSize='20px';
+
+const message=document.createElement('p');
+message.textContent=review.review_text;
+
+const author=document.createElement('h4');
+author.textContent='— '+review.name;
+
+card.append(stars,message,author);
+reviewGrid.appendChild(card);
+}
+
+async function loadReviews(){
+try{
+const {data,error}=await supabase
+.from('reviews')
+.select('id,name,rating,review_text,created_at')
+.order('created_at',{ascending:false});
+
+if(error)throw error;
+
+loading.style.display='none';
+data.forEach(addReviewToPage);
+}catch(error){
+console.error('Could not load reviews:',error);
+loading.style.display='none';
+loadError.style.display='block';
+}
+}
+
+document.getElementById('review-form').addEventListener('submit',async function(event){
+event.preventDefault();
+
+const button=document.getElementById('review-submit');
+const success=document.getElementById('review-success');
+const errorBox=document.getElementById('review-error');
+
+button.disabled=true;
+button.textContent='Submitting...';
+success.style.display='none';
+errorBox.style.display='none';
+
+const name=document.getElementById('review-name').value.trim();
+const rating=Number(document.getElementById('review-rating').value);
+const review_text=document.getElementById('review-text').value.trim();
+
+try{
+const {data,error}=await supabase
+.from('reviews')
+.insert([{name,rating,review_text}])
+.select('id,name,rating,review_text,created_at')
+.single();
+
+if(error)throw error;
+
+addReviewToPage(data);
+this.reset();
+
+success.style.display='block';
+success.scrollIntoView({behavior:'smooth',block:'center'});
+
+}catch(error){
+console.error('Review submission failed:',error);
+errorBox.textContent='Sorry, your review could not be submitted. Please try again.';
+errorBox.style.display='block';
+}finally{
+button.disabled=false;
+button.textContent='Submit Review';
+}
+});
+
+loadReviews();
+</script>
+
+</body>
+</html>
